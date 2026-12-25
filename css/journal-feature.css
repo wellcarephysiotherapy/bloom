@@ -73,3 +73,6 @@
 #home-journal .article-card-landscape{align-self:start}
 #home-journal .article-card-landscape .article-image{aspect-ratio:1672/941}
 @media(max-width:520px){#home-journal .journal-grid{grid-template-columns:1fr}}
+
+@media(min-width:1100px){#home-journal .journal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#home-journal .article-copy h3{font-size:clamp(25px,2.4vw,35px)}}
+@media(max-width:650px){#home-journal .journal-grid{grid-template-columns:1fr}}
