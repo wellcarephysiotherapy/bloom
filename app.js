@@ -159,7 +159,40 @@ const articles = [
   ]
  }
 ];
+const latestJournalArticles = [
+  {
+    "title": "Postpartum Physiotherapy in Trivandrum: Your First Visit",
+    "description": "What happens at a postpartum physiotherapy visit? Learn what to bring, what an assessment may involve, and when to seek care in Trivandrum.",
+    "category": "Postpartum Care",
+    "image": "bloom-journal-postpartum-physiotherapy-trivandrum.svg",
+    "imageAlt": "Editorial illustration of two people seated together for a conversation.",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "url": "postpartum-physiotherapy-trivandrum.html"
+  },
+  {
+    "title": "C-Section Recovery: Everyday Movement and When to Seek Help",
+    "description": "Ease back into daily movement after a C-section, recognise warning signs, and learn when to ask about postpartum physiotherapy in Trivandrum.",
+    "category": "Postpartum Care",
+    "image": "bloom-journal-c-section-recovery-physiotherapy.svg",
+    "imageAlt": "Editorial illustration of someone resting in a supported chair beside a window.",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "url": "c-section-recovery-physiotherapy.html"
+  },
+  {
+    "title": "Diastasis Recti After Pregnancy: What Abdominal Doming Can Mean",
+    "description": "Noticing a ridge along your abdomen after birth? Learn what diastasis recti is, when to ask for an assessment, and where to find help in Trivandrum.",
+    "category": "Postpartum Care",
+    "image": "bloom-journal-diastasis-recti-after-pregnancy.svg",
+    "imageAlt": "Abstract illustration of two curved forms separated by a central line.",
+    "imageWidth": 960,
+    "imageHeight": 540,
+    "url": "diastasis-recti-after-pregnancy.html"
+  }
+];
 const journalPoster = (a,lazy=true) => {
+ if (a.image.endsWith('.svg')) return `<picture class="journal-poster"><img src="${ASSET}${a.image}" alt="${escapeHtml(a.imageAlt)}" width="${a.imageWidth}" height="${a.imageHeight}" loading="lazy" decoding="async"></picture>`;
  const stem=a.imageStem||a.image.replace(/\.webp$/,'');
  // Use the supplied poster at its native size; never upscale the source.
  const fullWidth=a.imageWidth||1086;
@@ -170,7 +203,7 @@ const journalPoster = (a,lazy=true) => {
  return `<picture class="journal-poster"><source type="image/avif" srcset="${sources('avif')}" sizes="${sizes}"><img src="${ASSET}${stem}-${fallbackWidth}.webp" srcset="${sources('webp')}" sizes="${sizes}" alt="${escapeHtml(a.title)}" width="${a.imageWidth||1086}" height="${a.imageHeight||1448}" loading="${lazy?'lazy':'eager'}" decoding="async" fetchpriority="${lazy?'low':'high'}"></picture>`;
 };
 const articleCard = a => `<a class="article-card reveal${a.imageWidth>a.imageHeight?' article-card-landscape':''}" href="${a.url}" data-category="${a.category}"><div class="article-copy"><h3>${a.title}</h3><p>${a.description}</p></div><div class="article-image">${journalPoster(a)}</div></a>`;
-const journalSection = () => `<section class="section container journal-feature" id="home-journal" data-lazy-background>${heading('Our Journal','Notes for your next chapter.','Thoughtful reading on pelvic health, postpartum recovery and finding your way back to everyday life.')}<div class="journal-grid">${articles.map(articleCard).join('')}</div><div class="section-end reveal"><p>Explore our Journal for thoughtful insights on women’s health, recovery and everyday confidence.</p>${button('Browse insights','journal.html')}</div></section>`;
+const journalSection = () => `<section class="section container journal-feature" id="home-journal" data-lazy-background>${heading('Our Journal','Notes for your next chapter.','Thoughtful reading on pelvic health, postpartum recovery and finding your way back to everyday life.')}<div class="journal-grid">${latestJournalArticles.map(articleCard).join('')}</div><div class="section-end reveal"><p>Explore our Journal for thoughtful insights on women’s health, recovery and everyday confidence.</p>${button('Browse insights','journal.html')}</div></section>`;
 function home(){
  return `<section class="hero" id="hero"><div class="hero-bg" aria-hidden="true"></div><div class="hero-petals" aria-hidden="true"><span class="hero-petal hero-petal-1"><img src="assets/bloom-petal.svg" alt="" decoding="async"></span><span class="hero-petal hero-petal-2"><img src="assets/bloom-petal.svg" alt="" decoding="async"></span><span class="hero-petal hero-petal-3"><img src="assets/bloom-petal.svg" alt="" decoding="async"></span><span class="hero-petal hero-petal-4"><img src="assets/bloom-petal.svg" alt="" decoding="async"></span></div><div class="hero-portrait">${image(images.hero,'A mother holding her sleeping baby','',false)}<canvas id="portrait-depth" aria-hidden="true"></canvas></div><div class="hero-copy"><h1 aria-label="Heal. Rebuild. Bloom."><span class="hero-line">Heal. Rebuild.</span> <span class="hero-line">Bloom.</span></h1><p>Women’s health physiotherapy for pelvic care, postpartum recovery and everyday confidence.</p><div class="hero-actions">${button('Book a consultation')}${button('Explore our services','#our-services','light')}</div></div></section>
  <section class="manifesto"><div class="manifesto-inner container"><blockquote>"You deserve care that understands you. Pelvic floor concerns, bladder leakage, pelvic pain and changes after childbirth can be difficult to talk about. At Wellcare Bloom, you do not have to navigate them alone. We listen, assess your needs and plan care around your comfort, recovery and everyday goals."</blockquote><cite>Wellcare Bloom — Women’s Health Physiotherapy</cite></div></section>
@@ -258,7 +291,7 @@ function consultation(isContact=false){
  if(isContact)return `<div class="enquiry-page enquiry-contact-page"><header class="enquiry-width enquiry-contact-heading"><span class="enquiry-kicker">Contact Wellcare Bloom</span><h1>Let’s take the<br><em>first step.</em></h1><p>Questions about your care, your recovery, or where to begin?<br>There’s room for a conversation.</p></header><section class="enquiry-width enquiry-contact-grid" aria-label="Contact the team or enquire about care">${enquiryClinic()}${enquiryForm(selected,true)}</section><section class="enquiry-width enquiry-booking-strip enquiry-glass"><div><span class="enquiry-kicker">Ready when you are</span><h2>Make a little space<br>for <em>your wellbeing.</em></h2></div><div><p>Take the next step with a consultation shaped around you.</p><a class="enquiry-submit" href="book-a-consultation.html">Book a consultation ${enquiryArrow}</a></div></section></div>`;
  return `<div class="enquiry-page enquiry-booking-page"><section class="enquiry-width enquiry-layout" aria-label="Book a consultation"><div class="enquiry-intro"><span class="enquiry-kicker">Book a consultation</span><h1>Care begins<br>with <em>you.</em></h1><p>A quiet first step towards feeling more like yourself. Share what you’re looking for, at your own pace.</p><div class="enquiry-assurances"><span>Private &amp; respectful</span><span>Your care. Your pace.</span></div><div class="enquiry-moment">${image('approach-mother-baby.webp','A mother holding her sleeping newborn','',false)}<div><span>A gentle reminder</span><p>You deserve<br>to feel supported.</p></div></div>${selected?`<div class="enquiry-selected"><span class="enquiry-kicker">Your care interest</span><h2>${escapeHtml(selected.title)}</h2><p>${escapeHtml(selected.lead)}</p></div>`:''}<a class="enquiry-call-link" href="tel:+919207798777">Prefer to talk? <strong>+91 92077 98777</strong> <span aria-hidden="true">↗</span></a></div>${enquiryForm(selected)}</section>${enquiryNextSteps()}<div class="enquiry-width enquiry-location-line"><span>${enquirySymbol('pin')}Wellcare Physiotherapy &amp; Sports Rehabilitation · Thiruvananthapuram</span><a href="contact.html">Contact &amp; clinic details ↗</a></div></div>`;
 }
-function journal(){return `${intro('The Wellcare Bloom Journal.','Thoughtful insights on women’s health, postpartum recovery and everyday confidence.')}<section class="container journal-list"><div class="journal-grid">${articles.map(articleCard).join('')}</div></section>${careCTA()}`}
+function journal(){return `${intro('The Wellcare Bloom Journal.','Thoughtful insights on women’s health, postpartum recovery and everyday confidence.')}<section class="container journal-list"><div class="journal-grid">${[...latestJournalArticles,...articles].map(articleCard).join('')}</div></section>${careCTA()}`}
 function articlePage(index){const a=articles[index];return `${intro(a.title,a.description)}<article class="container"><div class="image-frame article-hero reveal">${journalPoster(a,false)}</div><div class="prose article-body reveal"><span class="eyebrow">${a.category}</span>${a.body.map(([tag,text])=>`<${tag}>${escapeHtml(text)}</${tag}>`).join('')}<aside class="article-sources"><h2>Further reading</h2><ul>${a.sources.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label} ↗</a></li>`).join('')}</ul></aside></div></article>${journalSection()}`}
 
 function legalPage(type){const name={'privacy-policy':'Privacy Policy','terms-of-use':'Terms of Use','cookie-policy':'Cookie Policy'}[type];const text={
@@ -272,7 +305,7 @@ const page=currentFile.replace(/\.html$/,'');
 const routes={index:home,about,services:servicePage,journal,contact:()=>consultation(true),'book-a-consultation':()=>consultation(false),'article-guidance':()=>articlePage(0),'article-hydration':()=>articlePage(1),'privacy-policy':()=>legalPage('privacy-policy'),'terms-of-use':()=>legalPage('terms-of-use'),'cookie-policy':()=>legalPage('cookie-policy'),'404':()=>`${intro('A little off the path.','The page you’re looking for could not be found. Let’s take you somewhere familiar.')}<div style="text-align:center;padding-bottom:100px">${button('Back to home','index.html')}</div>`};
 const mainRoot=document.querySelector('#main');
 // The homepage is rendered at build time, so its content is usable before this script.
-if(page!=='index'||mainRoot.dataset.prerendered!=='true')mainRoot.innerHTML=(routes[page]||routes['404'])();
+if (!mainRoot.hasAttribute('data-static-journal') && (page!=='index'||mainRoot.dataset.prerendered!=='true'))mainRoot.innerHTML=(routes[page]||routes['404'])();
 const footerRoot=document.querySelector('#footer');
 if(page!=='index'||footerRoot.dataset.prerendered!=='true')footerRoot.innerHTML=footer();
 // A normal click-to-chat link opens WhatsApp; no SDK, tracking widget or automatic messages.
